@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyderabad Tech Summit 2025 by Kibotech</title>
+    <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96x96.png">
+    <link rel="shortcut icon" href="assets/fav3.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Lexend:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+        --primary-color: #1b9be6b1;   /* Bright, techy blue (like neon ocean) */
+        --secondary-color: #ff9800; /* Vibrant orange accent */
+        --accent-color: #80eaff;    /* Light cyan-blue for gradients */
+        --bg-color: #0b132b;        /* Deep navy for elegant dark backgrounds */
+        --text-color: #2f0535;      /* Soft light-blue text */
+        --heading-color: #ffffff;   /* Pure white for clear headings */
+        --white-color: #ffffff;     /* Clean white for cards/buttons */
+            }
+
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(245, 124, 0, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(245, 124, 0, 0.8); }
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .font-lexend { font-family: 'Lexend', sans-serif; }
+
+        .card-style {
+            background: var(--white-color);
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .card-style:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .primary-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 14px rgba(245, 124, 0, 0.3);
+            border-radius: 9999px;
+        }
+        .primary-btn:hover {
+            background-color: #ef6c00;
+            box-shadow: 0 6px 20px rgba(245, 124, 0, 0.4);
+            transform: scale(1.05);
+        }
+        
+        .text-gradient-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .page { display: none; animation: fadeIn 0.8s ease-in-out; }
+        .page.active { display: block; }
+        
+        .nav-link-main { 
+            position: relative; 
+            transition: color 0.3s; 
+            padding: 8px 0; 
+            color: #e5e7eb; /* Light gray for dark background */
+            font-weight: 500;
+        }
+        .nav-link-main::after { 
+            content: ''; 
+            position: absolute; 
+            width: 0; 
+            height: 2px; 
+            bottom: 0; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            background: var(--secondary-color); /* Orange underline */
+            transition: width 0.3s ease-in-out; 
+        }
+        .nav-link-main.active, .nav-link-main:hover { color: var(--white-color); }
+        .nav-link-main.active::after, .nav-link-main:hover::after { width: 100%; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        #preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #fff; z-index: 1000; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease-out; }
+        .loader { width: 50px; height: 50px; border: 5px solid var(--primary-color); border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        
+        #home-hero {
+            position: relative;
+            height: 90vh; /* Adjusted height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-image: url('assets/home.jpg'); 
+            background-size: cover;
+            background-position: center;
+        }
+        #home-hero::before {
+            content:'';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13, 71, 161, 0.7), rgba(13, 71, 161, 0.2));
+        }
+
+        #home-hero .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hero Text Animation */
+        #home-hero h1, #home-hero p, #home-hero .mt-8 {
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+        #home-hero p { animation-delay: 0.2s; }
+        #home-hero .mt-8 { animation-delay: 0.4s; }
+
+
+        #home-hero h1 {
+            text-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Scrolling Logos */
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .logo-scroller {
+            overflow: hidden;
+            padding: 20px 0;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .logo-scroller-track {
+            display: flex;
+            width: max-content;
+            animation: scroll-left 40s linear infinite;
+        }
+        .logo-scroller-track img, .logo-scroller-track span {
+            height: 40px;
+            margin: 0 40px;
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+        .logo-scroller-track:hover {
+            animation-play-state: paused;
+        }
+        .logo-scroller-track:hover img, .logo-scroller-track:hover span {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .testimonial-slide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            pointer-events: none;
+        }
+        .testimonial-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        /* Mobile Menu Animation */
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        #mobile-menu {
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        /* Testimonial Button Hover */
+        #prev-testimonial, #next-testimonial {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        #prev-testimonial:hover, #next-testimonial:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 15px rgba(251, 255, 247, 0);
+        }
+
+        /* === Background Images for Each Tab === */
+
+
+        /* === Background Images for Each Tab (Animated Full Page Backgrounds) === */
+            section {
+            position: relative;
+            min-height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0; /* 👈 changed from 100px 0 to 0 */
+            }
+
+
+/* Subtle zoom animation for professional effect */
+@keyframes bgZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* Full-section backgrounds with parallax + zoom effect */
+section {
+  position: relative;
+  min-height: 100vh; /* fills entire viewport */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animated pan + zoom for modern effect */
+@keyframes bgMove {
+  0% { transform: scale(1) translateX(0); }
+  50% { transform: scale(1.08) translateX(-2%); }
+  100% { transform: scale(1) translateX(0); }
+}
+
+#about, #themes, #speakers, #registrations, #advisorycommitte, #publications, #contact {
+  animation: bgMove 25s ease-in-out infinite alternate;
+}
+
+/* Dark overlay to improve readability */
+section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45); /* dim the background for better contrast */
+  z-index: 0;
+}
+
+section > * {
+  position: relative;
+  z-index: 1;
+}
+
+            /* Background images for each section */
+            #about { background-image: url('assets/about_bg2.jpg'); }
+            #themes { background-image: url('assets/Tracks_bg.jpg'); }
+            #speakers { background-image: url('assets/speakers2.jpg'); }
+            #registrations { background-image: url('assets/footer-background-image.jpg'); }
+            #advisorycommitte { background-image: url('assets/advisorycommitte_bg.png'); }
+            #publications { background-image: url('assets/cpapers_bg.png'); }
+            #contact { background-image: url('assets/Contact2.png'); }
+
+            /* Card Styling for floating animation effect */
+            .card-style {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: 16px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            }
+
+            .card-style:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+            }
+                /* Remove any space between header and hero image */
+            header {
+            margin: 0;
+            padding: 0;
+            }
+
+            #home {
+            margin-top: 0;
+            padding-top: 0;
+            }
+
+            #home-hero {
+            margin-top: 0;
+            padding-top: 0;
+            }
+
+            body {
+            margin: 0;
+            padding: 0;
+            }
+                /* Completely remove the gap between header and section images */
+            header {
+            margin: 0 !important;
+            padding: 0 !important;
+            }
+
+            section {
+            margin-top: 0 !important;
+            }
+
+            /* Reduce or remove the top padding that creates white space */
+            #about,
+            #themes,
+            #speakers,
+            #registrations,
+            #advisorycommitte,
+            #contact {
+            padding-top: 0 !important;
+            }
+
+            /* Optional: fix overlap if header hides top content */
+            .page.active:first-of-type {
+            scroll-margin-top: 0 !important;
+            }
+
+
+    </style>
+</head>
+<body class="antialiased">
+    <div id="preloader"><div class="loader"></div></div>
+
+    <header class="sticky top-0 z-40 w-full">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      
+      <!-- Left: Logos -->
+      <div class="flex items-center space-x-3">
+        <!-- Kibotech Logo -->
+        <img src="assets/kibotech.jpg" 
+             alt="Kibotech Logo" 
+             class="h-14 w-14 rounded-full object-cover">
+
+        <!-- Hyderabad Tech Summit Logo (slightly larger) -->
+        <img src="assets/hts2.png" 
+             alt="Hyderabad Tech Summit Logo" 
+             class="h-30 w-60 object-contain">
+      </div>
+
+      <!-- Right: Navbar -->
+      <nav class="hidden lg:flex items-center space-x-6 text-sm">
+        <a href="#" class="nav-link-main active" data-page="home">Home</a>
+        <a href="#" class="nav-link-main" data-page="about">About</a>
+        <a href="#" class="nav-link-main" data-page="themes">Tracks</a>
+        <a href="#" class="nav-link-main" data-page="speakers">Speakers</a>
+        <a href="#" class="nav-link-main" data-page="advisorycommitte">Advisory Committee</a>
+        <a href="#" class="nav-link-main" data-page="contact">Contact</a>
+        <a href="#" class="primary-btn font-bold py-2 px-6" data-page="registrations">Register Now</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-md text-white">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-var(--primary-color) py-4">
+      <nav class="flex flex-col space-y-4 text-center text-base">
+        <a href="#" class="nav-link-main active" data-page="home">Home</a>
+        <a href="#" class="nav-link-main" data-page="about">About</a>
+        <a href="#" class="nav-link-main" data-page="themes">Tracks</a>
+        <a href="#" class="nav-link-main" data-page="speakers">Speakers</a>
+        <a href="#" class="nav-link-main" data-page="advisorycommitte">Advisory Committee</a>
+        <a href="#" class="nav-link-main" data-page="contact">Contact</a>
+        <a href="#" class="primary-btn font-bold py-2 px-6 mt-4 inline-block text-center mx-auto" data-page="registrations">Register Now</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+
+
+
+    <main>
+        <section id="home" class="page active">
+            <div id="home-hero">
+                <div class="text-center text-white content">
+                    <h1 class="font-lexend text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-wide">
+                        Hyderabad Tech Summit 2025
+                    </h1>
+                </div>
+            </div>
+
+            <!-- NEW COUNTDOWN SECTION -->
+            <div class="bg-white py-12 border-b border-gray-200">
+                <div class="container mx-auto">
+                     <div class="text-center mb-8">
+                        <h2 class="font-lexend text-3xl font-bold text-var(--heading-color)">Counting Down to Innovation</h2>
+                        <p class="mt-4 text-lg text-gray-600">Igniting Innovation • Empowering Technology • Shaping Tomorrow</p>
+                        <div class="mt-4 flex items-center justify-center space-x-6 text-lg text-gray-700">
+                           <span class="flex items-center"><i class="fas fa-calendar-alt mr-2 text-var(--secondary-color)"></i> 29 October 2025</span>
+                           <span class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-var(--secondary-color)"></i> Hyderabad, India</span>
+                       </div>
+                     </div>
+                    <div id="countdown" class="flex flex-wrap justify-center gap-4 sm:gap-6">
+                        <div class="card-style p-4 sm:p-6 rounded-lg w-32 text-center">
+                            <div id="days" class="font-lexend text-4xl sm:text-6xl font-bold text-[--primary-color]">00</div>
+                            <div class="text-sm sm:text-base uppercase tracking-wider text-gray-500">Days</div>
+                        </div>
+                        <div class="card-style p-4 sm:p-6 rounded-lg w-32 text-center">
+                            <div id="hours" class="font-lexend text-4xl sm:text-6xl font-bold text-[--primary-color]">00</div>
+                            <div class="text-sm sm:text-base uppercase tracking-wider text-gray-500">Hours</div>
+                        </div>
+                        <div class="card-style p-4 sm:p-6 rounded-lg w-32 text-center">
+                            <div id="minutes" class="font-lexend text-4xl sm:text-6xl font-bold text-[--primary-color]">00</div>
+                            <div class="text-sm sm:text-base uppercase tracking-wider text-gray-500">Minutes</div>
+                        </div>
+                        <div class="card-style p-4 sm:p-6 rounded-lg w-32 text-center">
+                            <div id="seconds" class="font-lexend text-4xl sm:text-6xl font-bold text-[--primary-color]">00</div>
+                            <div class="text-sm sm:text-base uppercase tracking-wider text-gray-500">Seconds</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Logo Scroller -->
+            <div class="logo-scroller">
+                <div class="logo-scroller-track">
+                     <img src="https://logo.clearbit.com/microsoft.com" alt="Microsoft">
+                     <img src="https://logo.clearbit.com/google.com" alt="Google Cloud">
+                     <img src="https://logo.clearbit.com/aws.amazon.com" alt="Amazon AWS" style="height:50px;">
+                     <img src="https://logo.clearbit.com/salesforce.com" alt="Salesforce" style="height:50px;">
+                     <img src="https://logo.clearbit.com/oracle.com" alt="Oracle">
+                     <span class="font-lexend text-xl font-bold text-gray-700 self-center">GITAM</span>
+                     <span class="font-lexend text-xl font-bold text-gray-700 self-center">IIIT Hyderabad</span>
+                     <span class="font-lexend text-xl font-bold text-gray-700 self-center">Woxen University</span>
+                     <!-- Duplicate for seamless scroll -->
+                     <img src="https://logo.clearbit.com/microsoft.com" alt="Microsoft">
+                     <img src="https://logo.clearbit.com/google.com" alt="Google Cloud">
+                     <img src="https://logo.clearbit.com/aws.amazon.com" alt="Amazon AWS" style="height:50px;">
+                     <img src="https://logo.clearbit.com/salesforce.com" alt="Salesforce" style="height:50px;">
+                     <img src="https://logo.clearbit.com/oracle.com" alt="Oracle">
+                     <span class="font-lexend text-xl font-bold text-gray-700 self-center">GITAM</span>
+                     <span class="font-lexend text-xl font-bold text-gray-700 self-center">IIIT Hyderabad</span>
+                     <span class="font-lexend text-xl font-bold text-gray-700 self-center">Woxen University</span>
+                </div>
+            </div>
+            
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="mt-20 reveal">
+                    <div class="text-center mb-12"><h2 class="font-lexend text-4xl sm:text-5xl font-bold text-gradient-primary">What Our Attendees Say</h2></div>
+                    <div class="relative max-w-4xl mx-auto card-style p-8 rounded-lg min-h-[250px] flex items-center justify-center">
+                        <div class="testimonial-slide active">
+                            <div class="text-center">
+                                <p class="italic text-lg text-gray-700">"An unparalleled event. The depth of knowledge was incredible."</p>
+                                <p class="mt-4 font-bold text-[--primary-color]">- CTO, Tech Corp</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="text-center">
+                                 <p class="italic text-lg text-gray-700">"The networking opportunities were priceless. I connected with so many industry leaders."</p>
+                                 <p class="mt-4 font-bold text-[--primary-color]">- Senior Developer</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="text-center">
+                                <p class="italic text-lg text-gray-700">"As a student, this was a game-changer. So much to learn and see."</p>
+                                <p class="mt-4 font-bold text-[--primary-color]">- University Student</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="text-center">
+                                <p class="italic text-lg text-gray-700">"Kibotech raises the bar every year. Can't wait for 2026!"</p>
+                                <p class="mt-4 font-bold text-[--primary-color]">- Startup Founder</p>
+                            </div>
+                        </div>
+                         <div class="testimonial-slide">
+                            <div class="text-center">
+                                <p class="italic text-lg text-gray-700">"The hands-on workshops were extremely practical and well-executed."</p>
+                                <p class="mt-4 font-bold text-[--primary-color]">- DevOps Engineer</p>
+                            </div>
+                        </div>
+                        
+                        <button id="prev-testimonial" class="absolute top-1/2 left-0 transform -translate-y-1/2 -translate-x-4 md:-translate-x-12 bg-white rounded-full p-3 shadow-md hover:bg-gray-100 transition">
+                            <i class="fas fa-chevron-left text-var(--primary-color)"></i>
+                        </button>
+                        <button id="next-testimonial" class="absolute top-1/2 right-0 transform -translate-y-1/2 translate-x-4 md:translate-x-12 bg-white rounded-full p-3 shadow-md hover:bg-gray-100 transition">
+                            <i class="fas fa-chevron-right text-var(--primary-color)"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="themes" class="page">
+             <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-lexend text-4xl sm:text-5xl font-bold text-gradient-primary">Conference Tracks</h2>
+                    <p class="mt-2 text-lg text-var(--heading-color)">Explore the Frontiers of Technology</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+                    <div class="card-style p-6">
+                        <h3 class="font-lexend text-2xl font-bold text-var(--heading-color) mb-4">AI & Future Tech</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Artificial Intelligence & Sustainability</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> AI & IoT</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Robotics & Automation</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Quantum Computing</li>
+                        </ul>
+                    </div>
+                     <div class="card-style p-6">
+                        <h3 class="font-lexend text-2xl font-bold text-var(--heading-color) mb-4">Business & Commerce</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Blockchain for Transparency</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> E-commerce & Fintech</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Corporate Governance</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Innovation & Business Management</li>
+                        </ul>
+                    </div>
+                    <div class="card-style p-6">
+                        <h3 class="font-lexend text-2xl font-bold text-var(--heading-color) mb-4">Data & Security</h3>
+                        <ul class="space-y-2 text-gray-600">
+                            <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Cybercrime & Digital Forensics</li>
+                            <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Data Analytics</li>
+                        </ul>
+                    </div>
+                    <div class="card-style p-6">
+                        <h3 class="font-lexend text-2xl font-bold text-var(--heading-color) mb-4">Engineering & Energy</h3>
+                        <ul class="space-y-2 text-gray-600">
+                             <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Electrical & Control Technologies</li>
+                             <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Smart Grid Technologies</li>
+                             <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Hybrid Renewable Energy Systems</li>
+                             <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> 5G/6G in Power Systems</li>
+                        </ul>
+                    </div>
+                     <div class="card-style p-6">
+                        <h3 class="font-lexend text-2xl font-bold text-var(--heading-color) mb-4">Social & Humanistic Studies</h3>
+                        <ul class="space-y-2 text-gray-600">
+                             <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Social Science</li>
+                             <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Humanities</li>
+                             <li class="flex items-start"><i class="fas fa-check-circle text-var(--secondary-color) mt-1 mr-2"></i> Business Management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page">
+           <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div id="mission" class="text-center mb-16 reveal">
+                    <h2 class="font-lexend text-4xl sm:text-5xl font-bold text-gradient-primary">About HTS 2025</h2>
+                    <p class="mt-2 text-lg text-var(--heading-color)">Architecting the Future of Technology</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+                    <div class="card-style p-8 rounded-lg"><h3 class="font-lexend text-3xl text-var(--heading-color) mb-4">Our Mission</h3><p class="text-lg leading-relaxed text-gray-700">The Hyderabad Tech Summit is a premier event by Kibotech, designed to be the nexus for global technology professionals. Our mission is to foster a collaborative environment where leaders, innovators, and practitioners can share knowledge, tackle emerging challenges, and architect a brighter technological future for tomorrow.</p></div>
+                    <div class="grid grid-cols-2 gap-6 text-center">
+                        <div class="card-style p-6 rounded-lg"><div class="font-lexend text-4xl font-bold text-var(--secondary-color)" data-count="400">0</div><p class="text-gray-600">Attendees</p></div>
+                        <div class="card-style p-6 rounded-lg"><div class="font-lexend text-4xl font-bold text-var(--secondary-color)" data-count="8">0</div><p class="text-gray-600">Speakers</p></div>
+                        <div class="card-style p-6 rounded-lg"><div class="font-lexend text-4xl font-bold text-var(--secondary-color)" data-count="12">0</div><p class="text-gray-600">Workshops</p></div>
+                        <div class="card-style p-6 rounded-lg"><div class="font-lexend text-4xl font-bold text-var(--secondary-color)" data-count="1">0</div><p class="text-gray-600">Day</p></div>
+                    </div>
+                </div>
+                <div id="participants" class="mt-20 reveal">
+                    <div class="text-center mb-12"><h2 class="font-lexend text-4xl sm:text-5xl font-bold">Who Should Attend?</h2><p class="mt-2 text-lg text-var(--heading-color)">Join a Diverse Community of Innovators</p></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="card-style p-6 rounded-lg text-left flex flex-col"><h3 class="font-lexend text-xl text-var(--heading-color) mb-2 font-semibold">Research Scholars</h3><p class="text-gray-600 text-sm flex-grow">Present your cutting-edge findings, discover industry applications for your work, and network with global leaders for future collaborations.</p></div>
+                        <div class="card-style p-6 rounded-lg text-left flex flex-col"><h3 class="font-lexend text-xl text-var(--heading-color) mb-2 font-semibold">Faculty (IT & Non-IT)</h3><p class="text-gray-600 text-sm flex-grow">Gain insights into the latest tech trends to enrich your curriculum and understand the cross-disciplinary impact of technology.</p></div>
+                        <div class="card-style p-6 rounded-lg text-left flex flex-col"><h3 class="font-lexend text-xl text-var(--heading-color) mb-2 font-semibold">Startups</h3><p class="text-gray-600 text-sm flex-grow">Showcase your innovative solutions, connect with potential clients and partners, and gain visibility among top investors in the tech ecosystem.</p></div>
+                        <div class="card-style p-6 rounded-lg text-left flex flex-col"><h3 class="font-lexend text-xl text-var(--heading-color) mb-2 font-semibold">Investors</h3><p class="text-gray-600 text-sm flex-grow">Discover the next generation of tech unicorns, meet visionary founders, and get a pulse on the emerging technologies shaping the industry.</p></div>
+                        <div class="card-style p-6 rounded-lg text-left flex flex-col"><h3 class="font-lexend text-xl text-var(--heading-color) mb-2 font-semibold">Students</h3><p class="text-gray-600 text-sm flex-grow">Learn directly from world-class experts, explore diverse career paths in tech, and network for exclusive internship and job opportunities.</p></div>
+                        <div class="card-style p-6 rounded-lg text-left flex flex-col"><h3 class="font-lexend text-xl text-var(--heading-color) mb-2 font-semibold">Industry Experts</h3><p class="text-gray-600 text-sm flex-grow">Share your deep knowledge, mentor rising talent, collaborate with peers on complex challenges, and help shape the future of technology.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="speakers" class="page">
+
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div id="keynote" class="text-center mb-12 reveal">
+                    <h2 class="font-lexend text-4xl sm:text-5xl font-bold text-gradient-primary">Keynote Speakers</h2>
+                    <p class="mt-2 text-lg text-var(--heading-color)">Visionaries Shaping Our Digital Future</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 reveal">
+                    <div class="card-style rounded-lg text-center p-6 cursor-pointer" data-speaker="Rashid"><img src="/assets/md rashid sir.png" alt="Rashid Shuttari" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-var(--primary-color)"><h3 class="font-lexend text-xl font-semibold">Mr. Syed Rashid Shuttari</h3><p class="text-var(--secondary-color)">Managing Director in KiboTech</p></div>
+                    <div class="card-style rounded-lg text-center p-6 cursor-pointer" data-speaker="asish"><img src="/assets/DR ASHISH MITTAL.jpg" alt="Asish Mitthal" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-var(--secondary-color)"><h3 class="font-lexend text-xl font-semibold">Dr.Ashish Mitthal</h3><p class="text-var(--secondary-color)">Group - CHRO Sreenidi Institute Of Science and Technology</p></div>
+                    <!-- <div class="card-style rounded-lg text-center p-6 cursor-pointer" data-speaker="Aulia"><img src="/assets/dr.syed.webp" alt="Dr.Aulia Mohiuddin Syed" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-var(--accent-color)"><h3 class="font-lexend text-xl font-semibold">Dr.Aulia Mohiuddin Syed</h3><p class="text-var(--secondary-color)">leadership development Coach</p></div> -->
+                    <div class="card-style rounded-lg text-center p-6 cursor-pointer" data-speaker="Anand"><img src="/assets/anand.webp" alt="Dr.Anand Bethapudi" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-var(--primary-color)"><h3 class="font-lexend text-xl font-semibold">Dr.Anand Bethapudi</h3><p class="text-var(--secondary-color)">Dean and Professor Global Business School KLH University</p></div>
+                    <!-- <div class="card-style rounded-lg text-center p-6 cursor-pointer" data-speaker="Krishna"><img src="/assets/sastry.webp" alt="Mr.Krishna Sastry Pendyala" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-var(--accent-color)"><h3 class="font-lexend text-xl font-semibold">Mr.Krishna Sastry Pendyala</h3><p class="text-var(--secondary-color)">Cyber Security at Ernst & Young</p></div> -->
+                    <div class="card-style rounded-lg text-center p-6 cursor-pointer" data-speaker="Divakar"><img src="/assets/divakar.jpg" alt="Mr. Diwakar R" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-var(--primary-color)"><h3 class="font-lexend text-xl font-semibold">Mr. Diwakar R</h3><p class="text-var(--secondary-color)">AI Conversationalist, Global Marketer, TEDx Mentor, Startup Mentor</p></div>
+                    <div class="card-style rounded-lg text-center p-6 cursor-pointer" data-speaker="uma perry"><img src="/assets/umaperi.jpg" alt="Ms. Umaperi" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-var(--primary-color)"><h3 class="font-lexend text-xl font-semibold">Ms. Umaperi</h3><p class="text-var(--secondary-color)">Founder - CEO in RedCreation   </p> <p> Founder & Global chair in Golden Women Club</p></div>
+                    <div class="card-style rounded-lg text-center p-6 cursor-pointer" data-speaker="Nagender"><img src="/assets/nagender.jpg" alt="Dr. Nagender V.Chowdhary" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-var(--primary-color)"><h3 class="font-lexend text-xl font-semibold">Dr. Nagender V. Chowdhary</h3><p class="text-var(--secondary-color)">Chief Education Officer, The ICFAI Group</p> </div>
+
+
+
+            </div>
+        </section>
+        
+        <section id="advisorycommitte" class="page">
+           <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center mb-12 reveal"><h2 class="font-lexend text-4xl sm:text-5xl font-bold text-gradient-primary">Call for Speakers & Papers</h2><p class="mt-2 text-lg text-var(--heading-color)">Share Your Expertise with a Global Audience</p></div>
+                <div class="grid md:grid-cols-2 gap-12 items-start reveal">
+                    <div class="card-style rounded-lg text-center p-6 cursor-pointer" data-speaker="Renuka"><img src="/assets/renuka sagar.png" alt="Renuka Sagar" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-var(--primary-color)"><h3 class="font-lexend text-xl font-semibold">Dr.Renuka Sagar</h3><p class="text-var(--secondary-color)"></p></div>
+                    <div class="card-style rounded-lg text-center p-6 cursor-pointer" data-speaker="asif pasha"><img src="/assets/asif pasha.png" alt="Mr Asif Pasha" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-var(--primary-color)"><h3 class="font-lexend text-xl font-semibold">Mr Asif Pasha </h3><p class="text-var(--secondary-color)"></p></div>
+                    
+                    <div class="card-style p-8 rounded-lg">
+                        <h3 class="font-lexend text-2xl mb-4 font-semibold text-var(--heading-color)">Important Dates</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex justify-between items-center"><span>Paper Submission Deadline:</span> <span class="font-bold text-var(--secondary-color)">October 25, 2025</span></li>
+                            <li class="flex justify-between items-center pt-3 border-t border-gray-200"><span>Notification of Acceptance:</span> <span class="font-bold text-var(--secondary-color)">October 26, 2025</span></li>
+                            <li class="flex justify-between items-center pt-3 border-t border-gray-200"><span>Camera-Ready Submission:</span> <span class="font-bold text-var(--secondary-color)">October 27, 2025</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- <section id="publications" class="page">
+           <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center mb-12 reveal"><h2 class="font-lexend text-4xl sm:text-5xl font-bold text-gradient-primary">Call for Speakers & Papers</h2><p class="mt-2 text-lg text-var(--heading-color)">Share Your Expertise with a Global Audience</p></div>
+                <div class="grid md:grid-cols-2 gap-12 items-start reveal">
+                    <div class="card-style p-8 rounded-lg">
+                        <h3 class="font-lexend text-3xl text-var(--heading-color) mb-4 font-semibold">Share Your Vision</h3>
+                        <p class="text-lg leading-relaxed text-gray-700">We invite researchers, practitioners, and experts to submit proposals for presentations. Share your latest findings, case studies, and technological advancements. Selected papers will be published in our official proceedings and considered for special issues in partnered journals.</p>
+                        <a href="#" class="mt-6 primary-btn font-bold py-3 px-8 inline-block">Submit Now</a>
+                    </div>
+                    <div class="card-style p-8 rounded-lg">
+                        <h3 class="font-lexend text-2xl mb-4 font-semibold text-var(--heading-color)">Important Dates</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex justify-between items-center"><span>Paper Submission Deadline:</span> <span class="font-bold text-var(--secondary-color)">October 25, 2025</span></li>
+                            <li class="flex justify-between items-center pt-3 border-t border-gray-200"><span>Notification of Acceptance:</span> <span class="font-bold text-var(--secondary-color)">October 26, 2025</span></li>
+                            <li class="flex justify-between items-center pt-3 border-t border-gray-200"><span>Camera-Ready Submission:</span> <span class="font-bold text-var(--secondary-color)">October 27, 2025</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section> -->
+
+        <section id="registrations" class="page">
+           <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="text-center mb-12 reveal">
+                    <h2 class="font-lexend text-4xl sm:text-5xl font-bold text-gradient-primary">Registration Tariff</h2>
+                    <p class="mt-2 text-lg text-gray-600">Secure your place at the forefront of technology.</p>
+                </div>
+            
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto reveal justify-center">
+    <!-- Faculty Participation -->
+    <div class="card-style p-8 rounded-lg text-center flex flex-col">
+        <h3 class="font-lexend text-2xl text-cyan-600 font-semibold">Faculty Participation</h3>
+        <div class="my-6 flex-grow">
+            <p class="text-5xl font-bold text-gradient-primary">₹1000</p>
+            <p class="text-sm text-gray-500 mt-1">per person</p>
+        </div>
+        <a href="https://forms.gle/zTQDP7Fp4jN9nXsF6" target="_blank" rel="noopener noreferrer">
+            <button class="w-full mt-auto bg-cyan-500 text-white font-bold py-3 px-8 rounded-full transition-transform hover:scale-105 shadow-lg shadow-cyan-500/30">
+                Register as Faculty
+            </button>
+        </a>
+    </div>
+
+    <!-- Student Participation -->
+    <div class="card-style p-8 rounded-lg text-center border-2 border-var(--primary-color) flex flex-col transform scale-105">
+        <h3 class="font-lexend text-2xl text-var(--primary-color) font-semibold">Student Participation</h3>
+        <div class="my-6 flex-grow">
+            <p class="text-5xl font-bold text-gradient-primary">₹600</p>
+            <p class="text-sm text-gray-500 mt-1">per student</p>
+        </div>
+        <a href="https://forms.gle/4ynKvqdo2cJuP1FX8" target="_blank" rel="noopener noreferrer">
+            <button class="w-full mt-auto primary-btn font-bold py-3 px-8">
+                Register as Student
+            </button>
+        </a>
+    </div>
+
+    <!-- Paper Publication -->
+    <div class="card-style p-8 rounded-lg text-center flex flex-col">
+        <h3 class="font-lexend text-2xl text-fuchsia-500 font-semibold">Paper Publication</h3>
+        <div class="my-6 flex-grow">
+            <p class="text-5xl font-bold text-gradient-primary">₹2500</p>
+            <p class="text-sm text-gray-500 mt-1">per person</p>
+        </div>
+        <a href="https://forms.gle/mxzgE5FzsXmcNQur5" target="_blank" rel="noopener noreferrer">
+            <button class="w-full mt-auto bg-fuchsia-500 text-white font-bold py-3 px-8 rounded-full transition-transform hover:scale-105 shadow-lg shadow-fuchsia-500/30">
+                Submit Paper
+            </button>
+        </a>
+    </div>
+</div>
+</section>
+
+        <section id="contact" class="page">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div id="form" class="text-center mb-12 reveal"><h2 class="font-lexend text-4xl sm:text-5xl font-bold text-gradient-primary">Get In Touch</h2><p class="mt-2 text-lg text-var(--heading-color)">We're here to help. Reach out for any inquiries.</p></div>
+                <div class="max-w-3xl mx-auto card-style p-8 rounded-lg reveal">
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="flex flex-col items-center justify-center p-5 bg-gray-50 rounded-lg border border-gray-200 transition-all">
+                            <i class="fas fa-phone-alt text-3xl mb-3 text-var(--primary-color)"></i>
+                            <label class="font-lexend text-lg mb-2 text-gray-800">Mobile Number</label>
+                            <a href="tel:+918919850920" class="text-lg text-var(--secondary-color) font-semibold hover:underline hover:text-var(--primary-color) transition-colors">
+                            +91 89198 50920
+                            </a>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center p-5 bg-gray-50 rounded-lg border border-gray-200 transition-all">
+                            <i class="fas fa-envelope text-3xl mb-3 text-var(--primary-color)"></i>
+                            <label class="font-lexend text-lg mb-2 text-gray-800">Email Address</label>
+                            <a href="mailto:hr@kibotech.in" class="text-lg text-var(--secondary-color) font-semibold hover:underline hover:text-var(--primary-color) transition-colors">
+                            hr@kibotech.in
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                    <label for="subject" class="font-lexend text-gray-800">Subject</label>
+                    <input type="text" id="subject" placeholder="Enter your subject..."
+                        class="w-full mt-2 bg-white border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-var(--primary-color) outline-none transition-shadow text-gray-800">
+                    </div>
+
+                    <div class="mt-6">
+                    <label for="message" class="font-lexend text-gray-800">Message</label>
+                    <textarea id="message" rows="5" placeholder="Type your message..."
+                        class="w-full mt-2 bg-white border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-var(--primary-color) outline-none transition-shadow text-gray-800"></textarea>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <a href="mailto:hr@kibotech.com" class="primary-btn font-bold py-3 px-10 inline-block">
+                            Send Message
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-gray-200 mt-20 py-12 bg-gray-100">
+       <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="font-lexend text-lg font-bold text-gray-800">Hyderabad Tech Summit 2025</h3>
+                    <p class="mt-2 text-gray-500 text-sm">An event by <span class="font-bold text-var(--primary-color)">Kibotech</span>, architecting the future of technology.</p>
+                </div>
+
+                <div>
+                    <h3 class="font-lexend text-lg font-bold text-gray-800">Contact Us</h3>
+                    <ul class="mt-2 space-y-2 text-gray-500 text-sm">
+                        <li>
+                            <a href="https://maps.app.goo.gl/sr2uifuFwQkePBx56" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center md:justify-start hover:text-var(--primary-color) transition-colors duration-300">
+                                <i class="fas fa-map-marker-alt h-4 w-4 mr-2 text-var(--primary-color)"></i>
+                                2nd Floor, above Domino's Pizza, AP State Housing Board, Himayatnagar, Hyderabad, Telangana 500029, India
+                            </a>
+                        </li>
+                        <li class="flex items-center justify-center md:justify-start">
+                             <i class="fas fa-phone-alt h-4 w-4 mr-2 text-var(--primary-color)"></i>
+                            +91 89198 50920
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-lexend text-lg font-bold text-gray-800">Follow Us</h3>
+                    <div class="flex justify-center md:justify-start space-x-4 mt-2">
+                        <a href="https://www.instagram.com/kibotech.in/" aria-label="Instagram" class="text-gray-400 hover:text-var(--primary-color) transition-colors duration-300">
+                             <i class="fab fa-instagram text-2xl"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/kibo-tech-480189381/" aria-label="LinkedIn" class="text-gray-400 hover:text-var(--primary-color) transition-colors duration-300">
+                            <i class="fab fa-linkedin text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-200 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 Kibotech. All Rights Reserved. Hyderabad Tech Summit 2025.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const preloader = document.getElementById('preloader');
+        if(preloader) {
+            window.addEventListener('load', () => { preloader.style.opacity = '0'; setTimeout(() => { preloader.style.display = 'none'; }, 500); });
+        }
+        
+        // Page Routing & Scrolling
+        const navLinks = document.querySelectorAll('[data-page]');
+        const pages = document.querySelectorAll('.page');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function switchPage(pageId, anchorId) {
+            if (!pageId) return;
+
+            pages.forEach(page => page.classList.remove('active'));
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-link-main').forEach(link => {
+                link.classList.remove('active');
+                 if (link.dataset.page === pageId) {
+                     link.classList.add('active');
+                 }
+            });
+            
+            if(mobileMenu) mobileMenu.classList.add('hidden');
+            
+            if (anchorId) {
+                setTimeout(() => {
+                    const anchorElement = document.getElementById(anchorId);
+                    if (anchorElement) {
+                        anchorElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                         window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }, 100);
+            } else {
+                 window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        navLinks.forEach(link => { 
+            link.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                const pageId = link.dataset.page;
+                const anchorId = link.dataset.anchor;
+                switchPage(pageId, anchorId); 
+            }); 
+        });
+        
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        }
+
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+        
+        const countdownDate = new Date("Oct 29, 2025 09:00:00").getTime();
+        const countdownInterval = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            if(daysEl && hoursEl && minutesEl && secondsEl) {
+                if (distance < 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('countdown').innerHTML = `<div class="font-lexend text-4xl text-white">The Summit is Live!</div>`;
+                } else {
+                    daysEl.innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+                    hoursEl.innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+                    minutesEl.innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+                    secondsEl.innerText = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+                }
+            }
+        }, 1000);
+        
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = +el.dataset.count;
+                    let current = 0;
+                    const increment = Math.ceil(target / 100);
+                    const updateCount = () => {
+                        current += increment;
+                        if (current < target) {
+                            el.innerText = Math.ceil(current);
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            el.innerText = target;
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+        const speakerModal = document.getElementById('speaker-modal');
+        const modalContent = document.getElementById('modal-content-inner');
+        const speakerData = {
+            Rashid: { name: 'Rashid Shuttari', title: 'Chief Innovation Officer', img: 'https://placehold.co/200x200/e0e7ff/4f46e5?text=RS', bio: 'Rashid is a leading voice in technological innovation, pioneering new strategies to bridge the gap between emerging tech and market needs.', talk: 'His keynote, "The Next Frontier: Trends That Will Reshape Our World," will offer a visionary look at the technologies poised to define the next decade.' },
+            asish: { name: 'Asish Mitthal', title: 'VP of AI & Research', img: 'https://placehold.co/200x200/fce7f3/ec4899?text=AM', bio: 'With over 20 years of experience, Asish leads the development of AI-driven platforms for a Fortune 500 company.', talk: 'His talk, "The AI Revolution: From Labs to Everyday Life," will explore the cutting-edge of machine learning and its practical applications.' },
+            jaish: { name: 'Jaish Ranjan', title: 'Principal Software Architect', img: 'https://placehold.co/200x200/fef3c7/f59e0b?text=JR', bio: 'Jaish is a world-renowned software architect who has helped design and scale some of the largest systems globally.', talk: 'In "Building for Billions: The Art of Scalable Systems," Jaish will share insights on creating robust, high-performance software.' },
+            sai: { name: 'CCOE Sai Ram', title: 'Head of Cloud Infrastructure', img: 'https://placehold.co/200x200/e0e7ff/4f46e5?text=SR', bio: 'Sai Ram specializes in designing and implementing resilient, multi-cloud environments for global enterprises.', talk: 'His session, "Fortifying the Future: Zero Trust in the Cloud," will provide a practical roadmap for securing modern cloud infrastructure.' },
+            harsha: { name: 'Harsha Vardhan [IPS]', title: 'Digital Transformation Lead', img: 'https://placehold.co/200x200/fef3c7/f59e0b?text=HV', bio: 'Harsha is an expert in guiding large organizations through complex digital transformations, leveraging technology to drive efficiency and growth.', talk: 'His talk will cover strategies for successful enterprise-level digital adoption.' },
+            shikha: { name: 'Shikha Goyal', title: 'Fintech Innovator', img: 'https://placehold.co/200x200/fce7f3/ec4899?text=SG', bio: 'Shikha is the founder of a disruptive fintech startup that is changing how we interact with finance. She is a leading expert on blockchain and digital currencies.', talk: 'Her session explores the future of finance and decentralized technologies.' },
+            vikram: { name: 'Vikram Joshi', title: 'Web3 Pioneer', img: 'https://placehold.co/200x200/e0e7ff/4f46e5?text=VJ', bio: 'Vikram is a core contributor to several major open-source Web3 projects and a leading thinker in the decentralized space.', talk: 'He will give a live demonstration of building and deploying a smart contract.' }
+        };
+
+        document.querySelectorAll('.speaker-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const speakerId = card.dataset.speaker;
+                const data = speakerData[speakerId];
+                if(modalContent && data) modalContent.innerHTML = `<div class="sm:col-span-1 text-center"><img src="${data.img}" alt="${data.name}" class="w-40 h-40 rounded-full mx-auto mb-4 border-4 border-[--primary-color]"></div><div class="sm:col-span-2"><h3 class="font-lexend text-3xl text-gradient-primary">${data.name}</h3><p class="text-[--secondary-color] font-bold">${data.title}</p><p class="mt-4 text-gray-600">${data.bio}</p><p class="mt-4 font-bold text-gray-800">Keynote Topic:</p><p class="text-gray-600">${data.talk}</p></div>`;
+                if(speakerModal) speakerModal.classList.add('show');
+            });
+        });
+        
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        if (closeModalBtn && speakerModal) {
+            closeModalBtn.addEventListener('click', () => speakerModal.classList.remove('show'));
+        }
+        
+        if (speakerModal) {
+            speakerModal.addEventListener('click', (e) => { if (e.target === speakerModal) speakerModal.classList.remove('show'); });
+        }
+        
+        // New Testimonial Slider
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const nextTestimonialButton = document.getElementById('next-testimonial');
+        const prevTestimonialButton = document.getElementById('prev-testimonial');
+        let currentTestimonialIndex = 0;
+
+        if (testimonialSlides.length > 0) {
+            function showTestimonial(index) {
+                testimonialSlides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+            }
+
+            nextTestimonialButton.addEventListener('click', () => {
+                currentTestimonialIndex = (currentTestimonialIndex + 1) % testimonialSlides.length;
+                showTestimonial(currentTestimonialIndex);
+            });
+
+            prevTestimonialButton.addEventListener('click', () => {
+                currentTestimonialIndex = (currentTestimonialIndex - 1 + testimonialSlides.length) % testimonialSlides.length;
+                showTestimonial(currentTestimonialIndex);
+            });
+
+            showTestimonial(0); // Show the first slide initially
+        }
+        
+        // Initial setup
+        switchPage('home', null);
+    });
+    </script>
+</body>
+</html>
